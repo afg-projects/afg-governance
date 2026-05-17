@@ -1,0 +1,50 @@
+[versions]
+# 项目版本
+project = "1.0.0-SNAPSHOT"
+java = "25"
+
+# Spring
+springBoot = "4.0.6"
+
+# AFG Framework
+afgFramework = "1.0.0-SNAPSHOT"
+
+# Gradle 插件
+afgFrameworkPlugin = "1.0.0-SNAPSHOT"
+
+# gRPC
+grpc = "1.62.2"
+protobuf = "3.25.2"
+grpcSpringBootStarter = "3.0.0.RELEASE"
+
+[libraries]
+# Spring Boot Starters (版本由 Spring Boot BOM 管理)
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+# H2 Database (版本由 Spring Boot BOM 管理)
+h2 = { module = "com.h2database:h2" }
+
+# AFG Framework
+afg-framework-core = { module = "io.github.afg-projects:afg-framework-core", version.ref = "afgFramework" }
+afg-framework-data-jdbc = { module = "io.github.afg-projects:afg-framework-data-jdbc", version.ref = "afgFramework" }
+afg-framework-data-liquibase = { module = "io.github.afg-projects:afg-framework-data-liquibase", version.ref = "afgFramework" }
+afg-framework-spring-boot-starter = { module = "io.github.afg-projects:afg-framework-spring-boot-starter", version.ref = "afgFramework" }
+afg-framework-auth-server = { module = "io.github.afg-projects:afg-framework-auth-server", version.ref = "afgFramework" }
+afg-framework-security-core = { module = "io.github.afg-projects:afg-framework-security-core", version.ref = "afgFramework" }
+afg-framework-afg-governance = { module = "io.github.afg-projects:afg-framework-afg-governance", version.ref = "afgFramework" }
+
+# gRPC
+grpc-netty-shaded = { module = "io.grpc:grpc-netty-shaded", version.ref = "grpc" }
+grpc-protobuf = { module = "io.grpc:grpc-protobuf", version.ref = "grpc" }
+grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc" }
+grpc-server-spring-boot-starter = { module = "net.devh:grpc-server-spring-boot-starter", version.ref = "grpcSpringBootStarter" }
+
+# Lombok (版本由 Spring Boot BOM 管理)
+lombok = { module = "org.projectlombok:lombok" }
+
+[plugins]
+afg-framework = { id = "io.github.afg-projects.framework-plugin", version.ref = "afgFrameworkPlugin" }

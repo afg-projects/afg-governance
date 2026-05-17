@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.26.xsd">
+
+    <changeSet id="v1.0.0-006-sys-user" author="afg">
+        <createTable tableName="sys_user" remarks="治理中心用户表">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_sys_user"/>
+            </column>
+            <column name="username" type="VARCHAR(50)" remarks="用户名">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_user_username"/>
+            </column>
+            <column name="password" type="VARCHAR(100)" remarks="密码">
+                <constraints nullable="false"/>
+            </column>
+            <column name="real_name" type="VARCHAR(50)" remarks="真实姓名"/>
+            <column name="mobile" type="VARCHAR(20)" remarks="手机号"/>
+            <column name="email" type="VARCHAR(100)" remarks="邮箱"/>
+            <column name="avatar" type="VARCHAR(200)" remarks="头像"/>
+            <column name="user_type" type="VARCHAR(20)" remarks="用户类型" defaultValue="user"/>
+            <column name="status" type="INT" remarks="状态" defaultValueNumeric="1"/>
+            <column name="tenant_id" type="BIGINT" remarks="租户ID"/>
+            <column name="create_time" type="TIMESTAMP" remarks="创建时间"/>
+            <column name="update_time" type="TIMESTAMP" remarks="更新时间"/>
+            <column name="deleted" type="BOOLEAN" remarks="软删除" defaultValueBoolean="false"/>
+        </createTable>
+
+        <createIndex indexName="idx_user_username" tableName="sys_user">
+            <column name="username"/>
+        </createIndex>
+        <createIndex indexName="idx_user_mobile" tableName="sys_user">
+            <column name="mobile"/>
+        </createIndex>
+        <createIndex indexName="idx_user_email" tableName="sys_user">
+            <column name="email"/>
+        </createIndex>
+        <createIndex indexName="idx_user_tenant" tableName="sys_user">
+            <column name="tenant_id"/>
+        </createIndex>
+
+        <!-- 初始化管理员账户 (密码: admin123) -->
+        <insert tableName="sys_user">
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$UYsGZIdfbTCNENYUsBmLD.9ZOOCXqsRPDxpkXrjT5sI2HFN6k3WPK"/>
+            <column name="real_name" value="系统管理员"/>
+            <column name="user_type" value="admin"/>
+            <column name="status" valueNumeric="1"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

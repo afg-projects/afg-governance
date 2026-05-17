@@ -1,0 +1,65 @@
+server:
+  port: 8085
+  servlet:
+    context-path: /gov
+
+spring:
+  application:
+    name: governance-service
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:governance;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/changelog.xml
+    drop-first: true
+
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_HOST:localhost}:8848
+        metadata:
+          context-path: /gov
+
+afg:
+  governance:
+    server:
+      enabled: true
+      port: 9090
+
+    # 安全认证配置
+    security:
+      enabled: true
+      signature:
+        enabled: true
+        key-id: "governance-server"
+        secret: "governance-server-secret-key-32ch"
+        timestamp-tolerance: 300
+      token:
+        enabled: true
+        header: "authorization"
+        prefix: "Bearer "
+
+  # 认证服务器配置
+  auth:
+    login:
+      enabled: true
+      signing-key: "governance-auth-signing-key-at-least-256-bits-long"
+      issuer: "governance-auth-server"
+      access-token-ttl: 2h
+      refresh-token-ttl: 7d
+
+grpc:
+  server:
+    port: 9090
+
+# 日志配置
+logging:
+  level:
+    io.github.afgprojects.modules.governance: DEBUG
+    io.grpc: DEBUG
